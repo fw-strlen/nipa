@@ -6,9 +6,9 @@ tmpfile_n=$(mktemp)
 tmpfile_x=""
 
 # git clone git://repo.or.cz/smatch.git
-smatchdir=~/git/kernel.org/smatch
+: ${SMATCH_DIR:=~/git/kernel.org/smatch}
 
-test -x "$smatchdir/smatch_scripts/kchecker" || exit 250
+test -x "$SMATCH_DIR/smatch_scripts/kchecker" || exit 250
 
 cleanup()
 {
@@ -42,13 +42,13 @@ make allmodconfig
 make modules_prepare -j $(nproc)
 
 # remove line numbers, else diff will report wrong delta.
-"$smatchdir"/smatch_scripts/kchecker $files 2>&1 | tr -d "[0-9]" | tee "$tmpfile_o"
+"$SMATCH_DIR"/smatch_scripts/kchecker $files 2>&1 | tr -d "[0-9]" | tee "$tmpfile_o"
 
 # postprocess "$tmpfile_o"
 
 git checkout -q $HEAD
 make oldconfig
-"$smatchdir"/smatch_scripts/kchecker $files 2>&1 | tr -d "[0-9]" | tee "$tmpfile_n"
+"$SMATCH_DIR"/smatch_scripts/kchecker $files 2>&1 | tr -d "[0-9]" | tee "$tmpfile_n"
 postprocess "$tmpfile_n"
 
 make mrproper > /dev/null

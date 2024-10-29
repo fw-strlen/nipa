@@ -1,0 +1,4 @@
+{
+  "run": ["build_nf_vm.sh"],
+  "pull-requests": true
+}

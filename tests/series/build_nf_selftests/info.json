@@ -1,0 +1,4 @@
+{
+  "run": ["build_nf_selftests.sh"],
+  "pull-requests": true
+}
